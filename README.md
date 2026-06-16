@@ -26,7 +26,6 @@ weatherfit/
 tests/             pytest suite
 run.py             local entry point
 requirements.txt   dependencies
-.env.example       sample configuration
 ```
 
 ## Setup
@@ -39,12 +38,11 @@ venv\Scripts\activate
 source venv/bin/activate
 
 pip install -r requirements.txt
-
-cp .env.example .env   # optional, defaults work without it
 ```
 
-No API key is needed; Open-Meteo is free. Configuration is read from
-environment variables (see `.env.example`).
+No API key is needed; Open-Meteo is free. The database file location can be
+set with the `WEATHERFIT_DB` environment variable, but it defaults to
+`weatherfit.db` so no setup is required.
 
 ## Running
 
