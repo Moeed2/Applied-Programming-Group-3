@@ -12,7 +12,7 @@ from typing import Any
 from dotenv import load_dotenv
 from flask import Flask, jsonify
 
-from . import db, wardrobe
+from . import db, forecast, wardrobe
 
 
 def create_app(config: dict[str, Any] | None = None) -> Flask:
@@ -31,6 +31,7 @@ def create_app(config: dict[str, Any] | None = None) -> Flask:
     app.teardown_appcontext(db.close_db)
 
     app.register_blueprint(wardrobe.bp)
+    app.register_blueprint(forecast.bp)
 
     @app.get("/api/health")
     def health():
